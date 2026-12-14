@@ -1,0 +1,28 @@
+name: Generate ASCII Artwork
+
+on: push
+
+jobs:
+  ascii_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Install Cowsay
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cowsay
+
+      - name: Generate Dragon
+        run: /usr/games/cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" > dragon.txt
+
+      - name: Test Dragon Output
+        run: grep -qi "dragon" dragon.txt
+
+      - name: Print Dragon
+        run: cat dragon.txt
+
+      - name: List Repo Files
+        run: ls -la
