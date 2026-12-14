@@ -1,0 +1,46 @@
+name: Generate ASCII Artwork with Artifacts
+
+on: push
+
+jobs:
+  build_job_1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Cowsay
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cowsay
+
+      - name: Generate Dragon
+        run: /usr/games/cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" > dragon.txt
+
+      - name: Upload Dragon
+        uses: actions/upload-artifact@v4
+        with:
+          name: dragon-text-file
+          path: dragon.txt
+          if-no-files-found: error
+
+  test_job_2:
+    needs: build_job_1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Dragon
+        uses: actions/download-artifact@v4
+        with:
+          name: dragon-text-file
+
+      - name: Check Dragon Output
+        run: grep -i 'dragon' dragon.txt
+
+  deploy_job_3:
+    needs: test_job_2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Dragon
+        uses: actions/download-artifact@v4
+        with:
+          name: dragon-text-file
+
+      - name: Read File
+        run: cat dragon.txt
